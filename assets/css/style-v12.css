@@ -41,8 +41,27 @@
 	src: url("../webfonts/lato/lato-700.woff2") format("woff2");
 }
 
+/* Chinese only: system CJK face, scaled down so it sits level with Lato
+   (CJK glyphs fill the em box and look a size larger than Latin text).
+   unicode-range keeps every Latin character on Lato. */
+@font-face {
+	font-family: "CJK Body";
+	font-weight: 400;
+	src: local("PingFangSC-Regular"), local("PingFang SC"), local("Hiragino Sans GB"), local("Microsoft YaHei"), local("Noto Sans CJK SC");
+	size-adjust: 92%;
+	unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
+@font-face {
+	font-family: "CJK Body";
+	font-weight: 700;
+	src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("Hiragino Sans GB W6"), local("Microsoft YaHei Bold"), local("Noto Sans CJK SC Bold");
+	size-adjust: 92%;
+	unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
 body, input, select, textarea {
-	font-family: "Lato", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+	font-family: "Lato", "CJK Body", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
 }
 
 /* ------------------------------------------------------------------ */
@@ -86,9 +105,16 @@ input[type="button"]:active,
 /* ------------------------------------------------------------------ */
 
 #main {
-	color: #4a4a4a;
+	color: #2a2a2a;             /* 14.3:1 on white; 3:1 against link blue (WCAG 1.4.1) */
 	font-size: 15.5px;
 	line-height: 1.55;
+}
+
+/* prose measure: ~95 characters per line, left-aligned (justifying
+   stretched the word spaces too much); lists keep the full column */
+#main #one p {
+	max-width: 42em;
+	text-wrap: pretty;          /* no single-word last line */
 }
 
 #main p {
@@ -96,7 +122,7 @@ input[type="button"]:active,
 }
 
 #main strong, #main b {
-	color: #2a2a2a;
+	color: #1a1a1a;
 	font-weight: 700;
 }
 
@@ -113,7 +139,7 @@ input[type="button"]:active,
 
 #main h2 {
 	color: #555555;
-	font-size: 1em;             /* 15.5px, matches body */
+	font-size: 1em;             /* matches body */
 	font-weight: 700;
 	letter-spacing: 0.1em;
 	line-height: 1.4;
@@ -227,8 +253,8 @@ input[type="button"]:active,
 
 /* authors line */
 .pub-authors {
-	color: #4d4d4d;
-	font-size: 14.3px;          /* 0.92em of 15.5px */
+	color: #2a2a2a;
+	font-size: 14.3px;
 }
 
 /* "Xun Liu": ink, bold, no underline */
@@ -237,14 +263,14 @@ input[type="button"]:active,
 }
 
 .pub-authors u b {
-	color: #2a2a2a;
+	color: #1a1a1a;
 	font-weight: 700;
 }
 
 /* venue full name under the authors, manchery-style */
 .pub-fullvenue {
 	color: #6b6b6b;
-	font-size: 13.6px;
+	font-size: 13.5px;
 	font-style: italic;
 }
 
@@ -252,7 +278,7 @@ input[type="button"]:active,
    award word is orange, non-italic, and links to the workshop */
 .pub-honors {
 	color: #6b6b6b;
-	font-size: 13.6px;
+	font-size: 13.5px;
 	font-style: italic;
 }
 
@@ -279,7 +305,7 @@ input[type="button"]:active,
 	background: #ffffff;
 	border: solid 1px #b9cde6;
 	border-radius: 2px;
-	font-size: 13px;
+	font-size: 13.5px;
 	line-height: 1.65;
 	padding: 0 8px;
 	transition: border-color 0.15s ease, color 0.15s ease;
@@ -294,20 +320,20 @@ input[type="button"]:active,
 /* ------------------------------------------------------------------ */
 
 #main .cv-list li {
-	color: #4d4d4d;
-	font-size: 14.6px;          /* 0.94em of 15.5px — role line */
+	color: #2a2a2a;
+	font-size: 14.3px;          /* role line */
 	line-height: 1.5;
 }
 
 #main .cv-list li > b {
-	color: #2a2a2a;
+	color: #1a1a1a;
 	font-size: 15.5px;
 	font-weight: 600;
 }
 
 #main .cv-list li > i:last-child {
-	color: #8a8a8a;
-	font-size: 13.2px;          /* 0.85em of 15.5px — date line */
+	color: #6b6b6b;             /* 5.3:1 on white */
+	font-size: 13.5px;          /* date line */
 	font-variant-numeric: tabular-nums;
 	letter-spacing: 0.015em;
 }
@@ -317,8 +343,8 @@ input[type="button"]:active,
 }
 
 #main .talk-list li {
-	color: #4d4d4d;
-	font-size: 14.6px;
+	color: #2a2a2a;
+	font-size: 14.3px;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.45;
 	padding-left: 0.15em;
@@ -366,8 +392,8 @@ input[type="button"]:active,
 }
 
 #main .work-item p {
-	color: #777777;
-	font-size: 0.85em;
+	color: #6b6b6b;
+	font-size: 13.5px;
 	line-height: 1.45;
 	margin: 0;
 }
@@ -465,8 +491,8 @@ input[type="button"]:active,
 
 #main .talk-timeline .tk-date {
 	align-self: start;
-	color: #8a8a8a;
-	font-size: 13.2px;
+	color: #6b6b6b;
+	font-size: 13.5px;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.45;
 	padding-top: 1.5px;
@@ -476,7 +502,7 @@ input[type="button"]:active,
 
 #main .talk-timeline .tk-body {
 	border-left: 2px solid #dfdfdf;
-	font-size: 14.6px;
+	font-size: 14.3px;
 	line-height: 1.45;
 	padding-left: 16px;
 	position: relative;
@@ -502,7 +528,7 @@ input[type="button"]:active,
 #main .talk-timeline .tk-venue {
 	color: #6b6b6b;
 	display: block;
-	font-size: 13.6px;
+	font-size: 13.5px;
 	font-style: italic;
 }
 
@@ -546,7 +572,7 @@ input[type="button"]:active,
 
 /* Professional Services sub-headers */
 #main h3 {
-	color: #2a2a2a;
+	color: #1a1a1a;
 	font-size: 1em;
 	font-weight: 700;
 	margin: 1.3em 0 0.5em 0;
@@ -558,8 +584,8 @@ input[type="button"]:active,
 
 /* equal-contribution note under the publications heading */
 #main .pub-note {
-	color: #8a8a8a;
-	font-size: 13.2px;
+	color: #6b6b6b;
+	font-size: 13.5px;
 	margin: -8px 0 14px 0;
 }
 
@@ -570,4 +596,45 @@ input[type="button"]:active,
 	display: block;
 	height: 1px;
 	margin: 0 0 2.6em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Accessibility: skip link, visible keyboard focus, button contrast   */
+/* ------------------------------------------------------------------ */
+
+.skip-link {
+	background: #ffffff;
+	border-radius: 2px;
+	color: #1a56a0;
+	font-size: 15px;
+	left: 8px;
+	padding: 6px 12px;
+	position: fixed;
+	top: -100px;
+	z-index: 10000;
+}
+
+.skip-link:focus {
+	top: 8px;
+}
+
+#main:focus {
+	outline: none;
+}
+
+/* poptrox sets inline outline:0 on thumbnails, hence !important */
+a:focus-visible,
+.button:focus-visible {
+	outline: 2px solid #1a56a0 !important;
+	outline-offset: 2px;
+}
+
+#header a:focus-visible,
+#footer a:focus-visible {
+	outline-color: #bcd3f5 !important;
+}
+
+/* resting state only, so the blue hover/active colors still apply */
+#main .button:not(:hover):not(:active) {
+	color: #6b6b6b !important;
 }

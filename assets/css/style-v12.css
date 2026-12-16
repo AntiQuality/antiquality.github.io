@@ -204,6 +204,16 @@ input[type="button"]:active,
 	white-space: nowrap;
 }
 
+/* top-tier honor rides on the venue badge as an orange tail segment
+   (same orange as the award word); one pill, one white ring */
+.pub-badge-award {
+	background: #b45309;
+	border-radius: 0 2px 2px 0;
+	display: inline-block;
+	margin: 0 -7px 0 7px;
+	padding: 0 6px;
+}
+
 .pub-body {
 	line-height: 1.5;
 	min-width: 0;
@@ -427,6 +437,106 @@ input[type="button"]:active,
 /* hovering an entry deepens only its own rail segment */
 #main .xp-timeline li:hover {
 	border-left-color: #1a56a0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Talks timeline: date column | rail + dot (Experience look) | logo   */
+/* ------------------------------------------------------------------ */
+
+#main .talk-timeline {
+	list-style: none;
+	margin: 0 0 1.15em 0;
+	padding: 0;
+}
+
+#main .talk-timeline li {
+	align-items: center;
+	column-gap: 14px;
+	display: grid;
+	grid-template-columns: 4.6em minmax(0, 1fr) 84px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+#main .talk-timeline li + li {
+	margin-top: 0.85em;
+}
+
+#main .talk-timeline .tk-date {
+	align-self: start;
+	color: #8a8a8a;
+	font-size: 13.2px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.45;
+	padding-top: 1.5px;
+	text-align: right;
+	white-space: nowrap;
+}
+
+#main .talk-timeline .tk-body {
+	border-left: 2px solid #dfdfdf;
+	font-size: 14.6px;
+	line-height: 1.45;
+	padding-left: 16px;
+	position: relative;
+	transition: border-color 0.35s ease;
+}
+
+#main .talk-timeline .tk-body::before {
+	background: #7a9cc6;
+	border-radius: 50%;
+	box-shadow: 0 0 0 3px #ffffff;
+	content: "";
+	height: 9px;
+	left: -5.5px;
+	position: absolute;
+	top: 0.5em;
+	width: 9px;
+}
+
+#main .talk-timeline li:hover .tk-body {
+	border-left-color: #1a56a0;
+}
+
+#main .talk-timeline .tk-venue {
+	color: #6b6b6b;
+	display: block;
+	font-size: 13.6px;
+	font-style: italic;
+}
+
+#main .talk-timeline .tk-oral {
+	color: #b45309;
+	font-style: normal;
+	font-weight: 700;
+}
+
+/* host logos, optically sized: wide wordmarks shorter, emblems taller */
+#main .talk-timeline .tk-logo {
+	justify-self: end;
+	max-width: 84px;
+	width: auto;
+}
+
+#main .talk-timeline .lg-neurips    { height: 34px; }
+#main .talk-timeline .lg-ict        { height: 24px; }
+#main .talk-timeline .lg-capitalone { height: 22px; }
+#main .talk-timeline .lg-google     { height: 19px; }
+
+@media screen and (max-width: 736px) {
+	/* narrow screens: tighter date column, logos scaled to ~3/4 */
+	#main .talk-timeline li {
+		column-gap: 10px;
+		grid-template-columns: 4.2em minmax(0, 1fr) 60px;
+	}
+
+	#main .talk-timeline .tk-logo { max-width: 60px; }
+	#main .talk-timeline .lg-neurips    { height: 26px; }
+	#main .talk-timeline .lg-ict        { height: 18px; }
+	#main .talk-timeline .lg-capitalone { height: 16px; }
+	#main .talk-timeline .lg-google     { height: 14px; }
+
 }
 
 /* talks & affairs lists: manchery-compact rhythm */
